@@ -67,6 +67,10 @@ body {
     padding-top: 130px; /* Espaço para o header + simulation bar */
 }
 
+body.portal-view {
+    padding-top: 50px;
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -214,6 +218,7 @@ input, select, textarea {
     align-items: center;
     justify-content: space-between;
     padding: 0 24px;
+    overflow: hidden;
 }
 
 .pulse-indicator {
@@ -276,6 +281,15 @@ input, select, textarea {
     height: 14px;
 }
 
+.sim-text-prefix {
+    display: none;
+}
+@media (min-width: 768px) {
+    .sim-text-prefix {
+        display: inline;
+    }
+}
+
 /* ==========================================================================
    APP HEADER
    ========================================================================== */
@@ -301,6 +315,7 @@ input, select, textarea {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    height: 100%;
 }
 
 .logo {
@@ -362,7 +377,21 @@ input, select, textarea {
     border-color: var(--border-hover);
     background: rgba(255, 255, 255, 0.03);
 }
-
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: var(--primary);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
 .menu-toggle-btn {
@@ -1014,7 +1043,7 @@ input, select, textarea {
 .portal-layout {
     display: grid;
     grid-template-columns: 260px 1fr;
-    min-height: calc(100vh - 130px);
+    min-height: calc(100vh - 50px);
 }
 
 .portal-sidebar {
@@ -1941,9 +1970,6 @@ input, select, textarea {
    MEDIA QUERIES (RESPONSIVIDADE)
    ========================================================================== */
 @media (max-width: 992px) {
-    body {
-        padding-top: 140px;
-    }
     
     .checkout-grid {
         grid-template-columns: 1fr;
@@ -1967,17 +1993,40 @@ input, select, textarea {
         grid-template-columns: 1fr;
     }
     
+    /* Hide photographer avatar/name on horizontal sidebar to keep it compact */
+    .portal-sidebar div[style*="display: flex; align-items: center"] {
+        display: none !important;
+    }
+    
     .portal-sidebar {
         border-right: none;
         border-bottom: 1px solid var(--border-color);
         flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
         overflow-x: auto;
-        padding: 16px;
+        padding: 8px 16px;
+        background-color: var(--bg-panel);
+    }
+    
+    .portal-menu-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        overflow-x: auto;
     }
     
     .portal-menu {
-        flex-direction: row;
+        flex-direction: row !important;
+        gap: 8px;
         width: 100%;
+    }
+    
+    .portal-menu-link {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        white-space: nowrap;
     }
     
     .portal-menu-link.active {
@@ -1988,6 +2037,37 @@ input, select, textarea {
 }
 
 @media (max-width: 768px) {
+    /* Simulation Bar optimization for mobile screens */
+    .simulation-bar {
+        padding: 0 8px;
+    }
+    .simulation-title {
+        display: none !important; /* Hide the label to avoid squeeze */
+    }
+    .simulation-options {
+        width: 100%;
+        gap: 4px;
+    }
+    .sim-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 6px 4px;
+        font-size: 0.72rem;
+        gap: 4px;
+        white-space: nowrap;
+    }
+    .sim-btn .lucide-icon {
+        width: 12px;
+        height: 12px;
+    }
+
+    .header-container {
+        padding: 0 12px;
+    }
+    .logo {
+        font-size: 1.4rem;
+    }
+
     .hero-section h1 {
         font-size: 2.5rem;
     }
@@ -2014,7 +2094,7 @@ input, select, textarea {
     .nav-menu {
         display: none;
         position: absolute;
-        top: 80px;
+        top: 80px; /* adjusted for 80px header */
         left: 0;
         right: 0;
         background-color: var(--bg-panel);

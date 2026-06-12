@@ -25,13 +25,13 @@
         </div>
         <div class="simulation-options">
             <button class="sim-btn active" data-portal="public" id="btn-sim-public">
-                <i class="lucide-icon" data-lucide="globe"></i> Área Pública
+                <i class="lucide-icon" data-lucide="globe"></i> <span class="sim-text-prefix">Área </span>Pública
             </button>
             <button class="sim-btn" data-portal="photographer" id="btn-sim-photo">
-                <i class="lucide-icon" data-lucide="camera"></i> Portal do Fotógrafo
+                <i class="lucide-icon" data-lucide="camera"></i> <span class="sim-text-prefix">Portal do </span>Fotógrafo
             </button>
             <button class="sim-btn" data-portal="admin" id="btn-sim-admin">
-                <i class="lucide-icon" data-lucide="shield-check"></i> Portal Admin
+                <i class="lucide-icon" data-lucide="shield-check"></i> <span class="sim-text-prefix">Portal </span>Admin
             </button>
         </div>
     </div>
@@ -46,13 +46,15 @@
                 <a href="#home" class="nav-link" id="nav-link-home">Início</a>
                 <a href="#photographers" class="nav-link" id="nav-link-search">Fotógrafos</a>
                 <a href="#plans" class="nav-link" id="nav-link-plans">Planos</a>
+                <hr class="d-md-none border-secondary my-2">
+                <button class="btn btn-primary btn-block d-md-none" id="menu-login-btn">Entrar</button>
             </nav>
             <div class="header-actions">
                 <button class="cart-btn" id="cart-toggle-btn" aria-label="Ver Carrinho">
                     <i data-lucide="shopping-cart"></i>
                     <span class="cart-badge" id="cart-count">0</span>
                 </button>
-                <button class="btn btn-primary" id="header-login-btn">Entrar</button>
+                <button class="btn btn-primary d-none d-md-inline-flex" id="header-login-btn">Entrar</button>
                 <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Abrir Menu">
                     <i data-lucide="menu"></i>
                 </button>
