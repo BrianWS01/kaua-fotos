@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LensCraft - Plataforma SaaS para Fotógrafos</title>
+    <meta name="description" content="Crie galerias de alta performance, venda fotos e vídeos e gerencie seu negócio de fotografia em um só lugar. A plataforma definitiva para fotógrafos profissionais.">
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="index.css">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Painel de Simulação Flutuante (Exclusivo para Testes) -->
+    <div class="simulation-bar" id="simulation-bar">
+        <div class="simulation-title">
+            <span class="pulse-indicator"></span>
+            <strong>Simulador Multi-Tenant</strong>
+        </div>
+        <div class="simulation-options">
+            <button class="sim-btn active" data-portal="public" id="btn-sim-public">
+                <i class="lucide-icon" data-lucide="globe"></i> Área Pública
+            </button>
+            <button class="sim-btn" data-portal="photographer" id="btn-sim-photo">
+                <i class="lucide-icon" data-lucide="camera"></i> Portal do Fotógrafo
+            </button>
+            <button class="sim-btn" data-portal="admin" id="btn-sim-admin">
+                <i class="lucide-icon" data-lucide="shield-check"></i> Portal Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- Barra de Navegação Superior (Pública) -->
+    <header class="app-header" id="app-header">
+        <div class="header-container">
+            <a href="#home" class="logo" id="header-logo">
+                <span class="logo-accent">Lens</span>Craft
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link" id="nav-link-home">Início</a>
+                <a href="#photographers" class="nav-link" id="nav-link-search">Fotógrafos</a>
+                <a href="#plans" class="nav-link" id="nav-link-plans">Planos</a>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" id="cart-toggle-btn" aria-label="Ver Carrinho">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="btn btn-primary" id="header-login-btn">Entrar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal da SPA -->
+    <main id="app-root">
+        <!-- O conteúdo será injetado dinamicamente via app.js -->
+    </main>
+
+    <!-- Carrinho Lateral (Drawer) -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+        <div class="cart-drawer-content">
+            <div class="cart-drawer-header">
+                <h3>Carrinho de Compras</h3>
+                <button class="close-btn" id="cart-close-btn" aria-label="Fechar Carrinho">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="cart-drawer-body" id="cart-items-container">
+                <!-- Itens do carrinho serão listados aqui -->
+            </div>
+            <div class="cart-drawer-footer">
+                <div class="cart-summary-row">
+                    <span>Total:</span>
+                    <strong id="cart-total-value">R$ 0,00</strong>
+                </div>
+                <button class="btn btn-primary btn-block" id="cart-checkout-btn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout (Pagamento) -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-overlay" id="checkout-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close-btn" id="checkout-close-btn" aria-label="Fechar Modal">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="checkout-grid">
+                <!-- Lado Esquerdo: Formulário de Pagamento -->
+                <div class="checkout-form-side">
+                    <h2>Finalizar Pedido</h2>
+                    <form id="checkout-form" onsubmit="event.preventDefault();">
+                        <div class="form-group">
+                            <label for="checkout-name">Nome Completo</label>
+                            <input type="text" id="checkout-name" required placeholder="Ex: Camila Ribeiro">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-email">E-mail para envio das fotos</label>
+                            <input type="email" id="checkout-email" required placeholder="Ex: camila@email.com">
+                        </div>
+                        
+                        <!-- Cartão de Crédito Animado -->
+                        <div class="credit-card-wrapper">
+                            <div class="credit-card" id="credit-card">
+                                <div class="credit-card-front">
+                                    <div class="card-chip"></div>
+                                    <div class="card-number-display" id="card-num-display">•••• •••• •••• ••••</div>
+                                    <div class="card-info-row">
+                                        <div class="card-holder-group">
+                                            <span class="card-label">TITULAR</span>
+                                            <span class="card-value-display" id="card-name-display">NOME DO TITULAR</span>
+                                        </div>
+                                        <div class="card-expiry-group">
+                                            <span class="card-label">VALIDADE</span>
+                                            <span class="card-value-display" id="card-exp-display">MM/AA</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="credit-card-back">
+                                    <div class="card-magnetic-strip"></div>
+                                    <div class="card-cvv-group">
+                                        <span class="card-label">CVV</span>
+                                        <div class="card-cvv-display" id="card-cvv-display">•••</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="card-number">Número do Cartão</label>
+                            <input type="text" id="card-number" required placeholder="4444 5555 6666 7777" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="card-expiry">Validade</label>
+                                <input type="text" id="card-expiry" required placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="card-cvv">CVV</label>
+                                <input type="text" id="card-cvv" required placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block" id="btn-pay-confirm">
+                            Confirmar Pagamento (<span id="checkout-btn-value">R$ 0,00</span>)
+                        </button>
+                    </form>
+                </div>
+                <!-- Lado Direito: Resumo do Pedido -->
+                <div class="checkout-summary-side">
+                    <h3>Resumo do Pedido</h3>
+                    <div class="checkout-items-list" id="checkout-summary-items">
+                        <!-- Itens do pedido listados aqui -->
+                    </div>
+                    <div class="checkout-total-container">
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Taxa de Processamento</span>
+                            <span class="free-badge">Grátis</span>
+                        </div>
+                        <hr>
+                        <div class="summary-line total-line">
+                            <span>Total</span>
+                            <strong id="checkout-final-total">R$ 0,00</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Visualização da Foto (Lightbox) -->
+    <div class="modal" id="lightbox-modal">
+        <div class="modal-overlay" id="lightbox-overlay"></div>
+        <div class="lightbox-content">
+            <button class="modal-close-btn" id="lightbox-close-btn" aria-label="Fechar Modal">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="lightbox-grid">
+                <div class="lightbox-image-wrapper">
+                    <img src="" id="lightbox-img" alt="Visualização ampliada">
+                    <div class="watermark" id="lightbox-watermark">LensCraft Preview</div>
+                </div>
+                <div class="lightbox-details">
+                    <h3 id="lightbox-title">Título da Foto</h3>
+                    <p class="photo-author" id="lightbox-author">Por: Gabriel Santos</p>
+                    <hr>
+                    <div class="photo-pricing">
+                        <span class="price-label">Preço da Licença Digital</span>
+                        <h2 class="photo-price" id="lightbox-price">R$ 15,00</h2>
+                        <p class="pricing-desc">Inclui arquivo em alta resolução (resolução máxima) livre de marcas d'água após confirmação de pagamento.</p>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="lightbox-add-cart-btn">
+                        <i data-lucide="shopping-cart"></i> Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso na Compra / Downloads -->
+    <div class="modal" id="success-modal">
+        <div class="modal-overlay" id="success-overlay"></div>
+        <div class="success-content">
+            <div class="success-icon-wrapper">
+                <i data-lucide="check-circle-2"></i>
+            </div>
+            <h2>Pagamento Confirmado!</h2>
+            <p>Obrigado por sua compra. Suas licenças de download digital já estão disponíveis abaixo e também foram enviadas para <strong id="success-email-text"></strong>.</p>
+            <div class="download-list" id="success-downloads-list">
+                <!-- Links de download das fotos compradas -->
+            </div>
+            <button class="btn btn-primary" id="success-close-btn">Voltar para a Galeria</button>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
