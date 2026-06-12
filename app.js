@@ -217,7 +217,29 @@ window.addEventListener("DOMContentLoaded", () => {
     setupCartControls();
     setupCheckoutFormEvents();
     updateCartCount();
+    setupMobileMenu();
 });
+
+function setupMobileMenu() {
+    const toggle = document.getElementById("menu-toggle-btn");
+    const menu = document.getElementById("nav-menu");
+    if (!toggle || !menu) return;
+    
+    toggle.addEventListener("click", () => {
+        menu.classList.toggle("active");
+        const isActive = menu.classList.contains("active");
+        toggle.innerHTML = isActive ? `<i data-lucide="x"></i>` : `<i data-lucide="menu"></i>`;
+        initIcons();
+    });
+    
+    menu.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+            menu.classList.remove("active");
+            toggle.innerHTML = `<i data-lucide="menu"></i>`;
+            initIcons();
+        });
+    });
+}
 
 function handleRoute() {
     const hash = window.location.hash || "#home";
@@ -357,27 +379,35 @@ function renderPublicHome(container) {
             </div>
         </section>
 
-        <section class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon-box">
-                    <i data-lucide="shield-check"></i>
+        <section class="container mb-5">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-box">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <h3>Transações Seguras</h3>
+                        <p>Licenciamento imediato pós-pagamento. Downloads limpos em alta resolução, sem enrolação ou marcas d'água.</p>
+                    </div>
                 </div>
-                <h3>Transações Seguras</h3>
-                <p>Licenciamento imediato pós-pagamento. Downloads limpos em alta resolução, sem enrolação ou marcas d'água.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon-box">
-                    <i data-lucide="image"></i>
+                <div class="col-12 col-md-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-box">
+                            <i data-lucide="image"></i>
+                        </div>
+                        <h3>Para Fotógrafos</h3>
+                        <p>Upload em lote, galerias otimizadas e dashboards de faturamento completos. Receba repasses e cuide do seu negócio.</p>
+                    </div>
                 </div>
-                <h3>Para Fotógrafos</h3>
-                <p>Upload em lote, galerias otimizadas e dashboards de faturamento completos. Receba repasses e cuide do seu negócio.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon-box">
-                    <i data-lucide="zap"></i>
+                <div class="col-12 col-md-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-box">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <h3>Performance SaaS</h3>
+                        <p>Entrega de imagens e vídeos extremamente veloz. Sua vitrine de portfólios no ar 24h por dia.</p>
+                    </div>
                 </div>
-                <h3>Performance SaaS</h3>
-                <p>Entrega de imagens e vídeos extremamente veloz. Sua vitrine de portfólios no ar 24h por dia.</p>
             </div>
         </section>
 
@@ -389,7 +419,7 @@ function renderPublicHome(container) {
                 </div>
                 <a href="#photographers" class="btn btn-secondary">Ver Todos</a>
             </div>
-            <div class="photographers-grid" id="featured-photographers-list"></div>
+            <div class="row g-4" id="featured-photographers-list"></div>
         </div>
     `;
 
@@ -424,30 +454,32 @@ function renderPublicHome(container) {
 
 function createPhotographerCard(photo) {
     const card = document.createElement("div");
-    card.className = "photographer-card";
+    card.className = "col-12 col-md-6 col-lg-4";
     
     // Contagem de galerias públicas
     const pubGalleries = state.galleries.filter(g => g.photographerId === photo.id && g.visibility === "public");
     
     card.innerHTML = `
-        <div class="card-banner-wrapper" style="background-image: url('${photo.banner}')">
-            <div class="card-avatar-wrapper">
-                <img src="${photo.avatar}" alt="Foto de ${photo.name}">
+        <div class="photographer-card h-100">
+            <div class="card-banner-wrapper" style="background-image: url('${photo.banner}')">
+                <div class="card-avatar-wrapper">
+                    <img src="${photo.avatar}" alt="Foto de ${photo.name}">
+                </div>
             </div>
-        </div>
-        <div class="photographer-card-body">
-            <h3>${photo.name}</h3>
-            <div class="card-specialty">${photo.specialty || "Fotografia Geral"}</div>
-            <p class="card-bio">${photo.bio}</p>
-        </div>
-        <div class="photographer-card-footer">
-            <span style="font-size: 0.8rem; color: var(--text-muted);">
-                <i data-lucide="folder" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i>
-                ${pubGalleries.length} Galerias
-            </span>
-            <a href="#portfolio/${photo.id}" class="view-portfolio-link">
-                Ver Portfólio <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
-            </a>
+            <div class="photographer-card-body">
+                <h3>${photo.name}</h3>
+                <div class="card-specialty">${photo.specialty || "Fotografia Geral"}</div>
+                <p class="card-bio">${photo.bio}</p>
+            </div>
+            <div class="photographer-card-footer">
+                <span style="font-size: 0.8rem; color: var(--text-muted);">
+                    <i data-lucide="folder" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i>
+                    ${pubGalleries.length} Galerias
+                </span>
+                <a href="#portfolio/${photo.id}" class="view-portfolio-link">
+                    Ver Portfólio <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                </a>
+            </div>
         </div>
     `;
     return card;
@@ -474,7 +506,7 @@ function renderPublicPhotographersList(container) {
                 <button class="btn btn-primary" id="list-search-btn">Filtrar</button>
             </div>
 
-            <div class="photographers-grid" id="list-photographers-container"></div>
+            <div class="row g-4" id="list-photographers-container"></div>
         </div>
     `;
 
@@ -551,24 +583,26 @@ function renderPublicPortfolio(container, photographerId) {
             </div>
         </div>
 
-        <div class="portfolio-description-grid">
-            <div class="portfolio-bio-col">
-                <h3>Sobre mim</h3>
-                <p style="font-size: 1.05rem; line-height: 1.7;">${photo.bio}</p>
-            </div>
-            <div class="portfolio-meta-col">
-                <div class="portfolio-meta-card">
-                    <div class="meta-row">
-                        <span class="meta-label">Membro desde</span>
-                        <span class="meta-value">${new Date(photo.joinedDate).toLocaleDateString('pt-BR')}</span>
-                    </div>
-                    <div class="meta-row">
-                        <span class="meta-label">Visualizações</span>
-                        <span class="meta-value">${photo.views}</span>
-                    </div>
-                    <div class="meta-row">
-                        <span class="meta-label">Planos</span>
-                        <span class="meta-value" style="color: var(--success); font-weight: 700;">Verificado</span>
+        <div class="container my-5">
+            <div class="row g-4">
+                <div class="col-12 col-lg-8">
+                    <h3>Sobre mim</h3>
+                    <p style="font-size: 1.05rem; line-height: 1.7;">${photo.bio}</p>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="portfolio-meta-card">
+                        <div class="meta-row">
+                            <span class="meta-label">Membro desde</span>
+                            <span class="meta-value">${new Date(photo.joinedDate).toLocaleDateString('pt-BR')}</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-label">Visualizações</span>
+                            <span class="meta-value">${photo.views}</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-label">Planos</span>
+                            <span class="meta-value" style="color: var(--success); font-weight: 700;">Verificado</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -577,20 +611,22 @@ function renderPublicPortfolio(container, photographerId) {
         <div class="portfolio-galleries-section">
             <h2 style="font-size: 1.8rem; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">Galerias & Eventos</h2>
             
-            <div class="galleries-grid">
+            <div class="row g-4">
                 ${photoGalleries.map(gallery => {
                     const evt = photoEvents.find(e => e.id === gallery.eventId);
                     return `
-                        <div class="gallery-card" onclick="window.location.hash='#gallery/${gallery.id}'">
-                            <div class="gallery-cover-wrapper">
-                                <img src="${gallery.coverImage}" alt="Capa ${gallery.name}">
-                                <div class="gallery-info-overlay">
-                                    <div class="gallery-details">
-                                        <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 0.05em;">${evt ? evt.name : "Evento"}</span>
-                                        <h3>${gallery.name}</h3>
-                                        <div class="gallery-photo-count">
-                                            <i data-lucide="image" style="width: 14px; height: 14px;"></i>
-                                            ${gallery.photos.length} Arquivos Digitais
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="gallery-card h-100" onclick="window.location.hash='#gallery/${gallery.id}'">
+                                <div class="gallery-cover-wrapper">
+                                    <img src="${gallery.coverImage}" alt="Capa ${gallery.name}">
+                                    <div class="gallery-info-overlay">
+                                        <div class="gallery-details">
+                                            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 0.05em;">${evt ? evt.name : "Evento"}</span>
+                                            <h3>${gallery.name}</h3>
+                                            <div class="gallery-photo-count">
+                                                <i data-lucide="image" style="width: 14px; height: 14px;"></i>
+                                                ${gallery.photos.length} Arquivos Digitais
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -598,7 +634,7 @@ function renderPublicPortfolio(container, photographerId) {
                         </div>
                     `;
                 }).join('')}
-                ${photoGalleries.length === 0 ? '<p style="grid-column: 1/-1; color: var(--text-muted); text-align: center; padding: 40px 0;">Este fotógrafo ainda não possui galerias públicas.</p>' : ''}
+                ${photoGalleries.length === 0 ? '<p class="col-12 text-center text-muted py-4">Este fotógrafo ainda não possui galerias públicas.</p>' : ''}
             </div>
         </div>
     `;
@@ -629,17 +665,19 @@ function renderPublicGallery(container, galleryId) {
                 <p>Clique em uma foto para ampliar os detalhes e adicionar ao carrinho.</p>
             </div>
 
-            <div class="gallery-photos-grid">
+            <div class="row g-3">
                 ${gallery.photos.map(p => `
-                    <div class="photo-item-card" onclick="openLightbox('${gallery.id}', '${p.id}')">
-                        <img src="${p.url}" alt="${p.title}">
-                        <div class="photo-item-overlay">
-                            <h4 class="photo-title">${p.title}</h4>
-                            <div class="photo-bottom-row">
-                                <span class="photo-price">R$ ${p.price.toFixed(2).replace('.', ',')}</span>
-                                <button class="photo-action-btn" onclick="event.stopPropagation(); addToCart('${gallery.id}', '${p.id}')" aria-label="Adicionar ao carrinho">
-                                    <i data-lucide="plus"></i>
-                                </button>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="photo-item-card" onclick="openLightbox('${gallery.id}', '${p.id}')">
+                            <img src="${p.url}" alt="${p.title}">
+                            <div class="photo-item-overlay">
+                                <h4 class="photo-title">${p.title}</h4>
+                                <div class="photo-bottom-row">
+                                    <span class="photo-price">R$ ${p.price.toFixed(2).replace('.', ',')}</span>
+                                    <button class="photo-action-btn" onclick="event.stopPropagation(); addToCart('${gallery.id}', '${p.id}')" aria-label="Adicionar ao carrinho">
+                                        <i data-lucide="plus"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -657,54 +695,60 @@ function renderPublicPlans(container) {
             <h1 style="font-size: 3rem; margin-bottom: 16px;">Planos & Preços simples</h1>
             <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 50px auto;">Escolha o plano ideal para suas necessidades. Armazenamento rápido, galerias seguras e repasses financeiros imediatos.</p>
             
-            <div class="plans-grid">
+            <div class="row g-4 justify-content-center">
                 <!-- Plano Básico -->
-                <div class="plan-card">
-                    <h3 class="plan-name">${plans.Basic.name}</h3>
-                    <div class="plan-price-box">
-                        <span class="plan-price">R$ ${plans.Basic.price.toFixed(2).replace('.', ',')}</span>
-                        <span class="plan-period">/mês</span>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="plan-card h-100">
+                        <h3 class="plan-name">${plans.Basic.name}</h3>
+                        <div class="plan-price-box">
+                            <span class="plan-price">R$ ${plans.Basic.price.toFixed(2).replace('.', ',')}</span>
+                            <span class="plan-period">/mês</span>
+                        </div>
+                        <ul class="plan-features-list">
+                            <li><i data-lucide="check"></i> ${plans.Basic.storage} de Armazenamento</li>
+                            <li><i data-lucide="check"></i> ${plans.Basic.galleries}</li>
+                            <li><i data-lucide="check"></i> Downloads de Clientes Simples</li>
+                            <li><i data-lucide="check"></i> Suporte por Email</li>
+                        </ul>
+                        <button class="btn btn-secondary btn-block" onclick="registerPhotographer('Basic')">Assinar Plano</button>
                     </div>
-                    <ul class="plan-features-list">
-                        <li><i data-lucide="check"></i> ${plans.Basic.storage} de Armazenamento</li>
-                        <li><i data-lucide="check"></i> ${plans.Basic.galleries}</li>
-                        <li><i data-lucide="check"></i> Downloads de Clientes Simples</li>
-                        <li><i data-lucide="check"></i> Suporte por Email</li>
-                    </ul>
-                    <button class="btn btn-secondary btn-block" onclick="registerPhotographer('Basic')">Assinar Plano</button>
                 </div>
                 
                 <!-- Plano Profissional -->
-                <div class="plan-card featured">
-                    <span class="featured-badge">Mais Popular</span>
-                    <h3 class="plan-name">${plans.Professional.name}</h3>
-                    <div class="plan-price-box">
-                        <span class="plan-price" style="background: linear-gradient(135deg, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">R$ ${plans.Professional.price.toFixed(2).replace('.', ',')}</span>
-                        <span class="plan-period">/mês</span>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="plan-card featured h-100">
+                        <span class="featured-badge">Mais Popular</span>
+                        <h3 class="plan-name">${plans.Professional.name}</h3>
+                        <div class="plan-price-box">
+                            <span class="plan-price" style="background: linear-gradient(135deg, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">R$ ${plans.Professional.price.toFixed(2).replace('.', ',')}</span>
+                            <span class="plan-period">/mês</span>
+                        </div>
+                        <ul class="plan-features-list">
+                            <li><i data-lucide="check"></i> ${plans.Professional.storage} de Armazenamento</li>
+                            <li><i data-lucide="check"></i> ${plans.Professional.galleries}</li>
+                            <li><i data-lucide="check"></i> Estatísticas Avançadas de Vendas</li>
+                            <li><i data-lucide="check"></i> Suporte Prioritário</li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" onclick="registerPhotographer('Professional')">Assinar Plano</button>
                     </div>
-                    <ul class="plan-features-list">
-                        <li><i data-lucide="check"></i> ${plans.Professional.storage} de Armazenamento</li>
-                        <li><i data-lucide="check"></i> ${plans.Professional.galleries}</li>
-                        <li><i data-lucide="check"></i> Estatísticas Avançadas de Vendas</li>
-                        <li><i data-lucide="check"></i> Suporte Prioritário</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block" onclick="registerPhotographer('Professional')">Assinar Plano</button>
                 </div>
                 
                 <!-- Plano Premium -->
-                <div class="plan-card">
-                    <h3 class="plan-name">${plans.Premium.name}</h3>
-                    <div class="plan-price-box">
-                        <span class="plan-price">R$ ${plans.Premium.price.toFixed(2).replace('.', ',')}</span>
-                        <span class="plan-period">/mês</span>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="plan-card h-100">
+                        <h3 class="plan-name">${plans.Premium.name}</h3>
+                        <div class="plan-price-box">
+                            <span class="plan-price">R$ ${plans.Premium.price.toFixed(2).replace('.', ',')}</span>
+                            <span class="plan-period">/mês</span>
+                        </div>
+                        <ul class="plan-features-list">
+                            <li><i data-lucide="check"></i> ${plans.Premium.storage} de Armazenamento</li>
+                            <li><i data-lucide="check"></i> ${plans.Premium.galleries}</li>
+                            <li><i data-lucide="check"></i> Taxa de Saque Reduzida</li>
+                            <li><i data-lucide="check"></i> Suporte 24h & Gerente Dedicado</li>
+                        </ul>
+                        <button class="btn btn-secondary btn-block" onclick="registerPhotographer('Premium')">Assinar Plano</button>
                     </div>
-                    <ul class="plan-features-list">
-                        <li><i data-lucide="check"></i> ${plans.Premium.storage} de Armazenamento</li>
-                        <li><i data-lucide="check"></i> ${plans.Premium.galleries}</li>
-                        <li><i data-lucide="check"></i> Taxa de Saque Reduzida</li>
-                        <li><i data-lucide="check"></i> Suporte 24h & Gerente Dedicado</li>
-                    </ul>
-                    <button class="btn btn-secondary btn-block" onclick="registerPhotographer('Premium')">Assinar Plano</button>
                 </div>
             </div>
         </section>
@@ -1177,34 +1221,42 @@ function renderPhotographerDashboard(container, photographer) {
             <a href="#portfolio/${photographer.id}" target="_blank" class="btn btn-secondary"><i data-lucide="eye"></i> Ver Portfólio Público</a>
         </div>
 
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Faturamento Líquido</h4>
-                    <div class="metric-value">R$ ${totalEarnings.toFixed(2).replace('.', ',')}</div>
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Faturamento Líquido</h4>
+                        <div class="metric-value">R$ ${totalEarnings.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="dollar-sign"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="dollar-sign"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Vendas</h4>
-                    <div class="metric-value">${totalSales}</div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Vendas</h4>
+                        <div class="metric-value">${totalSales}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="shopping-bag"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="shopping-bag"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Visualizações</h4>
-                    <div class="metric-value">${views}</div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Visualizações</h4>
+                        <div class="metric-value">${views}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="trending-up"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="trending-up"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Taxa de Conversão</h4>
-                    <div class="metric-value">${conversion}%</div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Taxa de Conversão</h4>
+                        <div class="metric-value">${conversion}%</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="percent"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="percent"></i></div>
             </div>
         </div>
 
@@ -1233,34 +1285,36 @@ function renderPhotographerDashboard(container, photographer) {
 
         <div class="table-container">
             <h3 style="padding: 24px; border-bottom: 1px solid var(--border-color);">Vendas Recentes</h3>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Cliente</th>
-                        <th>Data</th>
-                        <th>Itens</th>
-                        <th>Total Bruto</th>
-                        <th>Comissão Plataforma</th>
-                        <th>Líquido Recebido</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${pPurchases.map(p => `
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
                         <tr>
-                            <td>
-                                <strong>${p.customerName}</strong><br>
-                                <span style="font-size: 0.8rem; color: var(--text-muted);">${p.customerEmail}</span>
-                            </td>
-                            <td>${new Date(p.date).toLocaleDateString('pt-BR')}</td>
-                            <td>${p.items.length} foto(s)</td>
-                            <td>R$ ${p.total.toFixed(2).replace('.', ',')}</td>
-                            <td style="color: var(--danger);">R$ ${p.commission.toFixed(2).replace('.', ',')}</td>
-                            <td style="color: var(--success); font-weight: 600;">R$ ${p.photographerEarnings.toFixed(2).replace('.', ',')}</td>
+                            <th>Cliente</th>
+                            <th>Data</th>
+                            <th>Itens</th>
+                            <th>Total Bruto</th>
+                            <th>Comissão</th>
+                            <th>Líquido</th>
                         </tr>
-                    `).join('')}
-                    ${pPurchases.length === 0 ? '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">Você ainda não registrou nenhuma venda.</td></tr>' : ''}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        ${pPurchases.map(p => `
+                            <tr>
+                                <td>
+                                    <strong>${p.customerName}</strong><br>
+                                    <span style="font-size: 0.8rem; color: var(--text-muted);">${p.customerEmail}</span>
+                                </td>
+                                <td>${new Date(p.date).toLocaleDateString('pt-BR')}</td>
+                                <td>${p.items.length} foto(s)</td>
+                                <td>R$ ${p.total.toFixed(2).replace('.', ',')}</td>
+                                <td style="color: var(--danger);">R$ ${p.commission.toFixed(2).replace('.', ',')}</td>
+                                <td style="color: var(--success); font-weight: 600;">R$ ${p.photographerEarnings.toFixed(2).replace('.', ',')}</td>
+                            </tr>
+                        `).join('')}
+                        ${pPurchases.length === 0 ? '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">Você ainda não registrou nenhuma venda.</td></tr>' : ''}
+                    </tbody>
+                </table>
+            </div>
         </div>
     `;
 }
@@ -1313,39 +1367,41 @@ function renderPhotographerEvents(container, photographer) {
             </form>
         </div>
 
-        <div class="events-list-grid">
+        <div class="row g-4">
             ${pEvents.map(evt => {
                 const galleriesOfEvent = pGalleries.filter(g => g.eventId === evt.id);
                 return `
-                    <div class="event-manager-card">
-                        <div class="event-info">
-                            <span class="event-category-badge">${evt.category}</span>
-                            <h3>${evt.name}</h3>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">
-                                <i data-lucide="calendar" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i> 
-                                ${new Date(evt.date).toLocaleDateString('pt-BR')}
-                            </p>
-                            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">${evt.description || "Nenhuma descrição fornecida."}</p>
-                            
-                            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">Galerias Relacionadas (${galleriesOfEvent.length})</h4>
-                            <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
-                                ${galleriesOfEvent.map(g => `
-                                    <li style="display: flex; justify-content: space-between; align-items: center; background-color: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
-                                        <span style="font-size: 0.9rem; font-weight: 500;">${g.name} (${g.photos.length} fotos)</span>
-                                        <a href="#photographer-upload/${g.id}" style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">Adicionar Fotos</a>
-                                    </li>
-                                `).join('')}
-                            </ul>
-                        </div>
-                        <div class="event-footer">
-                            <button class="btn btn-secondary btn-block" style="padding: 6px 12px; font-size: 0.85rem;" onclick="createGalleryForEvent('${evt.id}')">
-                                <i data-lucide="folder-plus"></i> Criar Galeria
-                            </button>
+                    <div class="col-12 col-md-6">
+                        <div class="event-manager-card h-100">
+                            <div class="event-info">
+                                <span class="event-category-badge">${evt.category}</span>
+                                <h3>${evt.name}</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">
+                                    <i data-lucide="calendar" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i> 
+                                    ${new Date(evt.date).toLocaleDateString('pt-BR')}
+                                </p>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">${evt.description || "Nenhuma descrição fornecida."}</p>
+                                
+                                <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">Galerias Relacionadas (${galleriesOfEvent.length})</h4>
+                                <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                                    ${galleriesOfEvent.map(g => `
+                                        <li style="display: flex; justify-content: space-between; align-items: center; background-color: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                                            <span style="font-size: 0.9rem; font-weight: 500;">${g.name} (${g.photos.length} fotos)</span>
+                                            <a href="#photographer-upload/${g.id}" style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">Adicionar Fotos</a>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            <div class="event-footer">
+                                <button class="btn btn-secondary btn-block" style="padding: 6px 12px; font-size: 0.85rem;" onclick="createGalleryForEvent('${evt.id}')">
+                                    <i data-lucide="folder-plus"></i> Criar Galeria
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('')}
-            ${pEvents.length === 0 ? '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">Você ainda não possui eventos cadastrados.</p>' : ''}
+            ${pEvents.length === 0 ? '<p class="col-12 text-center text-muted py-4">Você ainda não possui eventos cadastrados.</p>' : ''}
         </div>
     `;
 
@@ -1580,27 +1636,33 @@ function renderPhotographerFinance(container, photographer) {
             </div>
         </div>
 
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Saldo Disponível</h4>
-                    <div class="metric-value" style="color: var(--success);">R$ ${balance.toFixed(2).replace('.', ',')}</div>
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Saldo Disponível</h4>
+                        <div class="metric-value" style="color: var(--success);">R$ ${balance.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="wallet"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="wallet"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Total Faturado</h4>
-                    <div class="metric-value">R$ ${totalEarnings.toFixed(2).replace('.', ',')}</div>
+            <div class="col-12 col-md-4">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Total Faturado</h4>
+                        <div class="metric-value">R$ ${totalEarnings.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="dollar-sign"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="dollar-sign"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Comissão da Plataforma</h4>
-                    <div class="metric-value" style="color: var(--danger);">R$ ${totalCommission.toFixed(2).replace('.', ',')}</div>
+            <div class="col-12 col-md-4">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Comissão da Plataforma</h4>
+                        <div class="metric-value" style="color: var(--danger);">R$ ${totalCommission.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="shield-alert"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="shield-alert"></i></div>
             </div>
         </div>
 
@@ -1783,70 +1845,80 @@ function renderAdminDashboard(container) {
             </div>
         </div>
 
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Volume de Vendas</h4>
-                    <div class="metric-value">R$ ${totalVolume.toFixed(2).replace('.', ',')}</div>
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Volume de Vendas</h4>
+                        <div class="metric-value">R$ ${totalVolume.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="trending-up"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="trending-up"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Comissão Acumulada</h4>
-                    <div class="metric-value" style="color: var(--success);">R$ ${platformCommissionEarnings.toFixed(2).replace('.', ',')}</div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Comissão Acumulada</h4>
+                        <div class="metric-value" style="color: var(--success);">R$ ${platformCommissionEarnings.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="percent"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="percent"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Faturamento de Assinaturas</h4>
-                    <div class="metric-value">R$ ${monthlySubscriptionRevenue.toFixed(2).replace('.', ',')} /mês</div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Faturamento de Assinaturas</h4>
+                        <div class="metric-value">R$ ${monthlySubscriptionRevenue.toFixed(2).replace('.', ',')} /mês</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="credit-card"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="credit-card"></i></div>
             </div>
-            <div class="metric-card">
-                <div class="metric-info">
-                    <h4>Fotógrafos Ativos</h4>
-                    <div class="metric-value">${activePhotographers} / ${totalPhotographers}</div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="metric-card h-100">
+                    <div class="metric-info">
+                        <h4>Fotógrafos Ativos</h4>
+                        <div class="metric-value">${activePhotographers} / ${totalPhotographers}</div>
+                    </div>
+                    <div class="metric-icon-box"><i data-lucide="users"></i></div>
                 </div>
-                <div class="metric-icon-box"><i data-lucide="users"></i></div>
             </div>
         </div>
 
         <div class="table-container">
             <h3 style="padding: 24px; border-bottom: 1px solid var(--border-color);">Histórico Geral de Transações da Plataforma</h3>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>ID Pedido</th>
-                        <th>Fotógrafo Beneficiário</th>
-                        <th>Cliente Comprador</th>
-                        <th>Data</th>
-                        <th>Total Bruto</th>
-                        <th>Comissão Plataforma</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${state.purchases.map(p => {
-                        const phot = state.photographers.find(ph => ph.id === p.photographerId);
-                        return `
-                            <tr>
-                                <td><code>${p.id}</code></td>
-                                <td><strong>${phot ? phot.name : 'Desconhecido'}</strong></td>
-                                <td>
-                                    ${p.customerName}<br>
-                                    <span style="font-size: 0.8rem; color: var(--text-muted);">${p.customerEmail}</span>
-                                </td>
-                                <td>${new Date(p.date).toLocaleDateString('pt-BR')}</td>
-                                <td>R$ ${p.total.toFixed(2).replace('.', ',')}</td>
-                                <td style="color: var(--success); font-weight: 600;">R$ ${p.commission.toFixed(2).replace('.', ',')}</td>
-                            </tr>
-                        `;
-                    }).join('')}
-                    ${state.purchases.length === 0 ? '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">Nenhuma transação financeira registrada até o momento.</td></tr>' : ''}
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID Pedido</th>
+                            <th>Fotógrafo Beneficiário</th>
+                            <th>Cliente Comprador</th>
+                            <th>Data</th>
+                            <th>Total Bruto</th>
+                            <th>Comissão Plataforma</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${state.purchases.map(p => {
+                            const phot = state.photographers.find(ph => ph.id === p.photographerId);
+                            return `
+                                <tr>
+                                    <td><code>${p.id}</code></td>
+                                    <td><strong>${phot ? phot.name : 'Desconhecido'}</strong></td>
+                                    <td>
+                                        ${p.customerName}<br>
+                                        <span style="font-size: 0.8rem; color: var(--text-muted);">${p.customerEmail}</span>
+                                    </td>
+                                    <td>${new Date(p.date).toLocaleDateString('pt-BR')}</td>
+                                    <td>R$ ${p.total.toFixed(2).replace('.', ',')}</td>
+                                    <td style="color: var(--success); font-weight: 600;">R$ ${p.commission.toFixed(2).replace('.', ',')}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                        ${state.purchases.length === 0 ? '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">Nenhuma transação financeira registrada até o momento.</td></tr>' : ''}
+                    </tbody>
+                </table>
+            </div>
         </div>
     `;
 }
@@ -1862,50 +1934,52 @@ function renderAdminModeration(container) {
         </div>
 
         <div class="table-container">
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Fotógrafo</th>
-                        <th>Email / Cadastro</th>
-                        <th>Plano Contratado</th>
-                        <th>Status da Conta</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody id="moderation-tbody">
-                    ${state.photographers.map(p => {
-                        let statusBadge = `<span class="status-badge success"><span class="pulse-indicator" style="background-color: var(--success); box-shadow: none;"></span>Ativo</span>`;
-                        if (p.status === "pending") {
-                            statusBadge = `<span class="status-badge warning"><span class="pulse-indicator" style="background-color: var(--warning); box-shadow: none;"></span>Aprovação Pendente</span>`;
-                        } else if (p.status === "blocked") {
-                            statusBadge = `<span class="status-badge danger"><span class="pulse-indicator" style="background-color: var(--danger); box-shadow: none;"></span>Bloqueado</span>`;
-                        }
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fotógrafo</th>
+                            <th>Email / Cadastro</th>
+                            <th>Plano Contratado</th>
+                            <th>Status da Conta</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="moderation-tbody">
+                        ${state.photographers.map(p => {
+                            let statusBadge = `<span class="status-badge success"><span class="pulse-indicator" style="background-color: var(--success); box-shadow: none;"></span>Ativo</span>`;
+                            if (p.status === "pending") {
+                                statusBadge = `<span class="status-badge warning"><span class="pulse-indicator" style="background-color: var(--warning); box-shadow: none;"></span>Aprovação Pendente</span>`;
+                            } else if (p.status === "blocked") {
+                                statusBadge = `<span class="status-badge danger"><span class="pulse-indicator" style="background-color: var(--danger); box-shadow: none;"></span>Bloqueado</span>`;
+                            }
 
-                        return `
-                            <tr>
-                                <td>
-                                    <div style="display: flex; align-items: center; gap: 12px;">
-                                        <img src="${p.avatar}" alt="" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
-                                        <strong>${p.name}</strong>
-                                    </div>
-                                </td>
-                                <td>
-                                    ${p.email}<br>
-                                    <span style="font-size: 0.8rem; color: var(--text-muted);">Desde: ${new Date(p.joinedDate).toLocaleDateString('pt-BR')}</span>
-                                </td>
-                                <td>${p.plan}</td>
-                                <td>${statusBadge}</td>
-                                <td>
-                                    <div style="display: flex; gap: 8px;">
-                                        ${p.status === 'pending' ? `<button class="btn btn-success" style="padding: 6px 12px; font-size: 0.8rem;" onclick="changePhotographerStatus('${p.id}', 'approved')">Aprovar</button>` : ''}
-                                        ${p.status !== 'blocked' ? `<button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.8rem;" onclick="changePhotographerStatus('${p.id}', 'blocked')">Bloquear</button>` : `<button class="btn btn-success" style="padding: 6px 12px; font-size: 0.8rem;" onclick="changePhotographerStatus('${p.id}', 'approved')">Desbloquear</button>`}
-                                    </div>
-                                </td>
-                            </tr>
-                        `;
-                    }).join('')}
-                </tbody>
-            </table>
+                            return `
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <img src="${p.avatar}" alt="" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
+                                            <strong>${p.name}</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        ${p.email}<br>
+                                        <span style="font-size: 0.8rem; color: var(--text-muted);">Desde: ${new Date(p.joinedDate).toLocaleDateString('pt-BR')}</span>
+                                    </td>
+                                    <td>${p.plan}</td>
+                                    <td>${statusBadge}</td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px;">
+                                            ${p.status === 'pending' ? `<button class="btn btn-success" style="padding: 6px 12px; font-size: 0.8rem;" onclick="changePhotographerStatus('${p.id}', 'approved')">Aprovar</button>` : ''}
+                                            ${p.status !== 'blocked' ? `<button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.8rem;" onclick="changePhotographerStatus('${p.id}', 'blocked')">Bloquear</button>` : `<button class="btn btn-success" style="padding: 6px 12px; font-size: 0.8rem;" onclick="changePhotographerStatus('${p.id}', 'approved')">Desbloquear</button>`}
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
         </div>
     `;
 }
